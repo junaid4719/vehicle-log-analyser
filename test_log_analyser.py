@@ -15,9 +15,27 @@ def sample_log(tmp_path):
     log_path = tmp_path / "test_log.csv"
 
     rows = [
-        {"timestamp": "t1", "engine_temp_c": "90", "rpm": "2000", "speed_kph": "50", "battery_voltage": "12.6"},
-        {"timestamp": "t2", "engine_temp_c": "120", "rpm": "2000", "speed_kph": "50", "battery_voltage": "12.6"},  # over temp
-        {"timestamp": "t3", "engine_temp_c": "90", "rpm": "7000", "speed_kph": "50", "battery_voltage": "12.6"},  # over rpm
+        {
+            "timestamp": "t1",
+            "engine_temp_c": "90",
+            "rpm": "2000",
+            "speed_kph": "50",
+            "battery_voltage": "12.6",
+        },
+        {
+            "timestamp": "t2",
+            "engine_temp_c": "120",
+            "rpm": "2000",
+            "speed_kph": "50",
+            "battery_voltage": "12.6",
+        },  # over temp
+        {
+            "timestamp": "t3",
+            "engine_temp_c": "90",
+            "rpm": "7000",
+            "speed_kph": "50",
+            "battery_voltage": "12.6",
+        },  # over rpm
     ]
 
     with open(log_path, "w", newline="") as f:
@@ -49,7 +67,9 @@ def test_no_faults_on_clean_data(tmp_path):
         writer.writerow({"timestamp": "t1", "engine_temp_c": "90", "rpm": "2000"})
 
     thresholds_path = str(tmp_path / "thresholds.json")
-    analyser = VehicleLogAnalyser(log_file=str(log_path), thresholds_path=thresholds_path)
+    analyser = VehicleLogAnalyser(
+        log_file=str(log_path), thresholds_path=thresholds_path
+    )
     analyser.analyse()
     assert len(analyser.faults) == 0
 
