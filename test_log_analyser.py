@@ -48,7 +48,7 @@ def sample_log(tmp_path):
 
 def test_default_thresholds_created(tmp_path, sample_log):
     thresholds_path = str(tmp_path / "thresholds.json")
-    analyser = VehicleLogAnalyser(log_file=sample_log, thresholds_path=thresholds_path)
+    VehicleLogAnalyser(log_file=sample_log, thresholds_path=thresholds_path)
     assert os.path.exists(thresholds_path)
 
 
