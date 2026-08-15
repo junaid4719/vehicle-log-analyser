@@ -40,7 +40,7 @@ Generate fault_report.txt
 ```bash
 git clone https://github.com/junaid4719/vehicle-log-analyser.git
 cd vehicle-log-analyser
-pip install pytest
+pip install -r requirements.txt
 ```
 
 ## Usage
